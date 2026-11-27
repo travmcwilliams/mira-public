@@ -1,0 +1,1255 @@
+{
+  "version": 1,
+  "campaign": "news5y",
+  "window": {
+    "start": "2021-01-01",
+    "end": "2026-06-30"
+  },
+  "_doc": [
+    "Outlet registry for the long-run news campaign \u2014 DATA, not code.",
+    "mode: 'wayback' only. 'live' is rejected by the loader: live scraping",
+    "requires robots.txt handling, which is deliberately not implemented.",
+    "priority: 1 = CDX-verified dense core (scheduled first), 2 = probe-then-promote,",
+    "3 = experimental (must be CDX-probed via `plan --probe` before promotion).",
+    "active_range: [start|null, end|null] clips planned months for feeds that",
+    "did not exist (or died) during part of the campaign window."
+  ],
+  "outlets": {
+    "cnbc": {
+      "feeds": [
+        "www.cnbc.com/id/100003114/device/rss/rss.html"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-verified dense 2021-2026 (core basket)"
+    },
+    "cnbc_markets": {
+      "feeds": [
+        "www.cnbc.com/id/20910258/device/rss/rss.html"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-verified dense 2021-2026 (core basket)"
+    },
+    "cnbc_investing": {
+      "feeds": [
+        "www.cnbc.com/id/15839069/device/rss/rss.html"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-verified dense 2021-2026 (core basket)"
+    },
+    "nyt_business": {
+      "feeds": [
+        "rss.nytimes.com/services/xml/rss/nyt/Business.xml"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-verified, carries 2022-2025 (core basket)"
+    },
+    "nyt_economy": {
+      "feeds": [
+        "rss.nytimes.com/services/xml/rss/nyt/Economy.xml"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-verified (core basket)"
+    },
+    "nyt_dealbook": {
+      "feeds": [
+        "rss.nytimes.com/services/xml/rss/nyt/DealBook.xml"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "M&A/earnings = ticker-rich (core basket)"
+    },
+    "nyt_technology": {
+      "feeds": [
+        "rss.nytimes.com/services/xml/rss/nyt/Technology.xml"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-verified (core basket)"
+    },
+    "cnbc_finance": {
+      "feeds": [
+        "www.cnbc.com/id/10000664/device/rss/rss.html"
+      ],
+      "mode": "wayback",
+      "priority": 2,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "thinner archive; promote if density holds"
+    },
+    "yahoo_finance": {
+      "feeds": [
+        "finance.yahoo.com/news/rssindex"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07: thin everywhere (6/7/7/5/7/2) \u2014 demoted; low expected yield"
+    },
+    "seekingalpha": {
+      "feeds": [
+        "seekingalpha.com/market_currents.xml"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07: thin everywhere (3/4/2/3/4/1) \u2014 demoted"
+    },
+    "marketwatch": {
+      "feeds": [
+        "feeds.marketwatch.com/marketwatch/topstories/"
+      ],
+      "mode": "wayback",
+      "priority": 2,
+      "active_range": [
+        null,
+        "2023-12-31"
+      ],
+      "notes": "CDX-probed 2026-07-06: thin and dying (18/6/5/1/0/0 per yr) \u2014 clipped to 2021-2023; low expected yield"
+    },
+    "bbc_business": {
+      "feeds": [
+        "feeds.bbci.co.uk/news/business/rss.xml"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        "2024-01-01",
+        null
+      ],
+      "notes": "CDX-probed 2026-07-06: thin 2021-2023 (9-16/yr), dense 2024+ (215/108/39) \u2014 clipped to the dense span; promoted 2026-07-07 (top-5 basket)"
+    },
+    "guardian_business": {
+      "feeds": [
+        "www.theguardian.com/uk/business/rss"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-06: ZERO captures \u2014 feed URL likely wrong; find the archived Guardian business RSS URL and re-probe"
+    },
+    "cnn_money": {
+      "feeds": [
+        "rss.cnn.com/rss/money_latest.rss"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07: thin everywhere (10/4/3/4/11/3) \u2014 demoted"
+    },
+    "wsj_markets": {
+      "feeds": [
+        "feeds.a.dj.com/rss/RSSMarketsMain.xml"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        "2024-12-31"
+      ],
+      "notes": "CDX-probed 2026-07-07: dense 2021-2024 (329/353/318/271), dies 2025 (33/4) \u2014 clipped; promoted (top-5 basket)"
+    },
+    "fortune": {
+      "feeds": [
+        "fortune.com/feed"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07: thin/patchy (21/26/1/3/16/9) \u2014 demoted"
+    },
+    "benzinga": {
+      "feeds": [
+        "www.benzinga.com/feed"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07: near-zero (0/0/1/0/1/0) \u2014 dead end"
+    },
+    "investing_com": {
+      "feeds": [
+        "www.investing.com/rss/news.rss"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        "2025-01-01",
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07: thin 2021-2024, moderate 2025+ (40/20) \u2014 clipped; next-in-line if more recent-span depth is needed"
+    },
+    "foxbusiness": {
+      "feeds": [
+        "moxie.foxbusiness.com/google-publisher/markets.xml"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        "2023-01-01",
+        "2024-12-31"
+      ],
+      "notes": "CDX-probed 2026-07-07: zero 2021-2022, dense 2023-2024 (52/122), thin 2025+ (5/6) \u2014 clipped; promoted (top-5 basket)"
+    },
+    "businessinsider_markets": {
+      "feeds": [
+        "markets.businessinsider.com/rss/news"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07: thin everywhere (1/4/1/4/5/1) \u2014 dead end"
+    },
+    "wsj_tech": {
+      "feeds": [
+        "feeds.a.dj.com/rss/RSSWSJD.xml"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        "2024-12-31"
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): dense 2021-2024 (328/353/320/271), dies 2025 \u2014 clipped; promoted"
+    },
+    "wsj_world": {
+      "feeds": [
+        "feeds.a.dj.com/rss/RSSWorldNews.xml"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): dense 2021-2024 (328/352/321/275), moderate 2025+ (99/42) \u2014 promoted"
+    },
+    "wsj_business": {
+      "feeds": [
+        "feeds.a.dj.com/rss/WSJcomUSBusiness.xml"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): dense whole window (329/353/325/309/172/172) \u2014 promoted"
+    },
+    "barrons": {
+      "feeds": [
+        "www.barrons.com/xml/rss/3_7510.xml"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): ZERO captures \u2014 feed URL wrong or never archived; dead end"
+    },
+    "cnbc_technology": {
+      "feeds": [
+        "www.cnbc.com/id/19854910/device/rss/rss.html"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        "2022-12-31"
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): dense 2021 (246), fades 2022 (48), dead after \u2014 clipped; promoted"
+    },
+    "cnbc_business": {
+      "feeds": [
+        "www.cnbc.com/id/10001147/device/rss/rss.html"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        "2022-12-31"
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): dense 2021 (247), fades 2022 (47), dead after \u2014 clipped; promoted"
+    },
+    "cnbc_economy": {
+      "feeds": [
+        "www.cnbc.com/id/20910270/device/rss/rss.html"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): ZERO captures \u2014 feed id wrong; dead end"
+    },
+    "cnbc_earnings": {
+      "feeds": [
+        "www.cnbc.com/id/15839135/device/rss/rss.html"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        "2022-12-31"
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): dense 2021 (245), fades 2022 (47), dead after \u2014 clipped; promoted"
+    },
+    "cnbc_world": {
+      "feeds": [
+        "www.cnbc.com/id/100727362/device/rss/rss.html"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        "2022-12-31"
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): dense 2021 (246), fades 2022 (48) \u2014 clipped; promoted"
+    },
+    "cnbc_health": {
+      "feeds": [
+        "www.cnbc.com/id/10000108/device/rss/rss.html"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        "2022-12-31"
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): dense 2021 (248), fades 2022 (48), dead after \u2014 clipped; promoted"
+    },
+    "cnbc_media": {
+      "feeds": [
+        "www.cnbc.com/id/10000110/device/rss/rss.html"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        "2022-12-31"
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): dense 2021 (245), fades 2022 (46), dead after \u2014 clipped; promoted"
+    },
+    "cnbc_energy": {
+      "feeds": [
+        "www.cnbc.com/id/19836768/device/rss/rss.html"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        "2022-12-31"
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): dense 2021 (245), fades 2022 (51), dead after \u2014 clipped; promoted"
+    },
+    "cnbc_realestate": {
+      "feeds": [
+        "www.cnbc.com/id/10000115/device/rss/rss.html"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        "2022-12-31"
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): dense 2021 (245), fades 2022 (49), dead after \u2014 clipped; promoted"
+    },
+    "nyt_yourmoney": {
+      "feeds": [
+        "rss.nytimes.com/services/xml/rss/nyt/YourMoney.xml"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        "2022-01-01",
+        "2024-12-31"
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): dense 2022-2024 (309/319/271) \u2014 clipped; promoted"
+    },
+    "nyt_energy": {
+      "feeds": [
+        "rss.nytimes.com/services/xml/rss/nyt/EnergyEnvironment.xml"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        "2022-01-01",
+        "2024-12-31"
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): dense 2022-2024 (314/319/271) \u2014 clipped; promoted"
+    },
+    "nyt_smallbusiness": {
+      "feeds": [
+        "rss.nytimes.com/services/xml/rss/nyt/SmallBusiness.xml"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        "2022-01-01",
+        "2024-12-31"
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): dense 2022-2024 (313/318/271) \u2014 clipped; promoted"
+    },
+    "nyt_media": {
+      "feeds": [
+        "rss.nytimes.com/services/xml/rss/nyt/MediaandAdvertising.xml"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        "2022-01-01",
+        "2024-12-31"
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): dense 2022-2024 (319/319/271) \u2014 clipped; promoted"
+    },
+    "nyt_realestate": {
+      "feeds": [
+        "rss.nytimes.com/services/xml/rss/nyt/RealEstate.xml"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        "2022-01-01",
+        "2024-12-31"
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): dense 2022-2024 (312/320/271) \u2014 clipped; promoted"
+    },
+    "bloomberg_markets": {
+      "feeds": [
+        "feeds.bloomberg.com/markets/news.rss"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): thin (0/0/1/6/12/12)"
+    },
+    "bloomberg_technology": {
+      "feeds": [
+        "feeds.bloomberg.com/technology/news.rss"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): thin everywhere (2/3/3/1/12/7)"
+    },
+    "bloomberg_economics": {
+      "feeds": [
+        "feeds.bloomberg.com/economics/news.rss"
+      ],
+      "mode": "wayback",
+      "priority": 2,
+      "active_range": [
+        "2025-01-01",
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): dead pre-2025, moderate after (93/45) \u2014 clipped; hold at P2"
+    },
+    "bloomberg_wealth": {
+      "feeds": [
+        "feeds.bloomberg.com/wealth/news.rss"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): near-zero; dead end"
+    },
+    "ft_home": {
+      "feeds": [
+        "www.ft.com/rss/home"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        "2022-01-01",
+        "2024-12-31"
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): dense 2022-2024 (346/349/266), thin edges \u2014 clipped; promoted"
+    },
+    "ft_companies": {
+      "feeds": [
+        "www.ft.com/companies?format=rss"
+      ],
+      "mode": "wayback",
+      "priority": 2,
+      "active_range": [
+        null,
+        "2022-12-31"
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): moderate 2021-2022 (64/60), fades \u2014 clipped; hold at P2"
+    },
+    "ft_markets": {
+      "feeds": [
+        "www.ft.com/markets?format=rss"
+      ],
+      "mode": "wayback",
+      "priority": 2,
+      "active_range": [
+        null,
+        "2022-12-31"
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): moderate 2021-2022 (67/63), fades \u2014 clipped; hold at P2"
+    },
+    "economist_finance": {
+      "feeds": [
+        "www.economist.com/finance-and-economics/rss.xml"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): solid all years (297/307/188/52/99/42) \u2014 promoted"
+    },
+    "economist_business": {
+      "feeds": [
+        "www.economist.com/business/rss.xml"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): solid all years (296/306/189/49/93/42) \u2014 promoted"
+    },
+    "reuters_business": {
+      "feeds": [
+        "feeds.reuters.com/reuters/businessNews"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): ZERO captures (feedburner killed pre-window); dead end"
+    },
+    "reuters_wealth": {
+      "feeds": [
+        "feeds.reuters.com/news/wealth"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): ZERO captures; dead end"
+    },
+    "guardian_business2": {
+      "feeds": [
+        "www.theguardian.com/business/rss"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): ZERO captures \u2014 Guardian RSS not in CDX at any tried path; dead end"
+    },
+    "guardian_markets": {
+      "feeds": [
+        "www.theguardian.com/business/stock-markets/rss"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): ZERO captures; dead end"
+    },
+    "guardian_economics": {
+      "feeds": [
+        "www.theguardian.com/business/economics/rss"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): ZERO captures; dead end"
+    },
+    "bbc_technology": {
+      "feeds": [
+        "feeds.bbci.co.uk/news/technology/rss.xml"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        "2024-01-01",
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): dense 2024 (218), moderate 2025 (56) \u2014 clipped like bbc_business; promoted"
+    },
+    "bbc_world": {
+      "feeds": [
+        "feeds.bbci.co.uk/news/world/rss.xml"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        "2024-01-01",
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): dense 2024 (211), moderate 2025 (55) \u2014 clipped; promoted"
+    },
+    "sky_business": {
+      "feeds": [
+        "feeds.skynews.com/feeds/rss/business.xml"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): thin everywhere (10/8/6/3/5/2)"
+    },
+    "marketwatch_pulse": {
+      "feeds": [
+        "feeds.marketwatch.com/marketwatch/marketpulse/"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): thin everywhere (2/2/5/0/0/0); dead end"
+    },
+    "marketwatch_realtime": {
+      "feeds": [
+        "feeds.marketwatch.com/marketwatch/realtimeheadlines/"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): thin everywhere (9/8/7/0/0/0); dead end"
+    },
+    "marketwatch_stockstowatch": {
+      "feeds": [
+        "feeds.marketwatch.com/marketwatch/StockstoWatch/"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 1): thin everywhere (5/1/1/0/0/0); dead end"
+    },
+    "foxbusiness_business": {
+      "feeds": [
+        "moxie.foxbusiness.com/google-publisher/business.xml"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): ZERO captures \u2014 dead end"
+    },
+    "foxbusiness_economy": {
+      "feeds": [
+        "moxie.foxbusiness.com/google-publisher/economy.xml"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        "2023-01-01",
+        "2024-12-31"
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): dense 2023-2024 (52/263), zero before \u2014 clipped; promoted"
+    },
+    "foxbusiness_technology": {
+      "feeds": [
+        "moxie.foxbusiness.com/google-publisher/technology.xml"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        "2023-01-01",
+        "2024-12-31"
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): dense 2023-2024 (50/265), zero before \u2014 clipped; promoted"
+    },
+    "cnn_business_intl": {
+      "feeds": [
+        "rss.cnn.com/rss/money_news_international.rss"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        "2023-12-31"
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): dense 2021-2022 (292/328), fades 2023 (84) \u2014 clipped; promoted"
+    },
+    "cnn_markets": {
+      "feeds": [
+        "rss.cnn.com/rss/money_markets.rss"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): thin everywhere (5/1/4/4/3/2) \u2014 dead end"
+    },
+    "cnn_tech": {
+      "feeds": [
+        "rss.cnn.com/rss/cnn_tech.rss"
+      ],
+      "mode": "wayback",
+      "priority": 2,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): moderate/patchy (79/49/24/23/100/44) \u2014 hold at P2"
+    },
+    "npr_business": {
+      "feeds": [
+        "feeds.npr.org/1006/rss.xml"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): dense whole window (348/358/332/306/131/44) \u2014 promoted"
+    },
+    "cbs_moneywatch": {
+      "feeds": [
+        "www.cbsnews.com/latest/rss/moneywatch"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): dense 2021-2024 (297/347/332/320), fades 2025+ \u2014 promoted"
+    },
+    "abcnews_money": {
+      "feeds": [
+        "abcnews.go.com/abcnews/moneyheadlines"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        "2023-12-31"
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): dense 2021-2022 (307/330), fades 2023 (136) \u2014 clipped; promoted"
+    },
+    "nbc_business": {
+      "feeds": [
+        "feeds.nbcnews.com/nbcnews/public/business"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): near-zero \u2014 dead end"
+    },
+    "politico_economy": {
+      "feeds": [
+        "rss.politico.com/economy.xml"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): thin (12/6/5/2/2/1) \u2014 dead end"
+    },
+    "thehill_business": {
+      "feeds": [
+        "thehill.com/business/feed/"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): thin (0/0/3/13/1/0) \u2014 dead end"
+    },
+    "axios_all": {
+      "feeds": [
+        "api.axios.com/feed/"
+      ],
+      "mode": "wayback",
+      "priority": 2,
+      "active_range": [
+        "2025-01-01",
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): only 2025+ (47/22) \u2014 clipped; hold at P2"
+    },
+    "time_business": {
+      "feeds": [
+        "time.com/business/feed/"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): near-zero \u2014 dead end"
+    },
+    "quartz": {
+      "feeds": [
+        "qz.com/feed"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): thin (43/16/3/0/0/0) \u2014 dead end"
+    },
+    "fastcompany": {
+      "feeds": [
+        "feeds.fastcompany.com/fastcompany/headlines"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): thin everywhere \u2014 dead end"
+    },
+    "forbes_business": {
+      "feeds": [
+        "www.forbes.com/business/feed/"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        "2022-12-31"
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): dense 2021-2022 (222/251), dies after \u2014 clipped; promoted"
+    },
+    "forbes_money": {
+      "feeds": [
+        "www.forbes.com/money/feed/"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        "2022-12-31"
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): dense 2021-2022 (200/244), dies after \u2014 clipped; promoted"
+    },
+    "businessinsider_all": {
+      "feeds": [
+        "feeds.businessinsider.com/custom/all"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): dense 2022-2024 (332/349/302), solid edges \u2014 promoted"
+    },
+    "thestreet": {
+      "feeds": [
+        "www.thestreet.com/.rss/full/"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        "2022-12-31"
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): dense 2021-2022 (359/333), dead after \u2014 clipped; promoted"
+    },
+    "seekingalpha_all": {
+      "feeds": [
+        "seekingalpha.com/feed.xml"
+      ],
+      "mode": "wayback",
+      "priority": 2,
+      "active_range": [
+        "2025-01-01",
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): only 2025+ (99/41) \u2014 clipped; hold at P2"
+    },
+    "techcrunch": {
+      "feeds": [
+        "techcrunch.com/feed/"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): daily whole window (365/365/362/337/214/156) \u2014 promoted"
+    },
+    "theverge": {
+      "feeds": [
+        "www.theverge.com/rss/index.xml"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): daily whole window (364/365/361/330/271/86) \u2014 promoted"
+    },
+    "arstechnica": {
+      "feeds": [
+        "feeds.arstechnica.com/arstechnica/index"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): daily 2021-2024 (363/360/365/282), solid after \u2014 promoted"
+    },
+    "venturebeat": {
+      "feeds": [
+        "venturebeat.com/feed/"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        "2021-12-31"
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): dense 2021 (240), fades to ~60 \u2014 clipped; promoted"
+    },
+    "macrumors": {
+      "feeds": [
+        "feeds.macrumors.com/MacRumors-All"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): dense whole window (317/337/337/290/144/60) \u2014 promoted"
+    },
+    "ninetofivemac": {
+      "feeds": [
+        "9to5mac.com/feed/"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): dense whole window (331/361/264/223/126/143) \u2014 promoted"
+    },
+    "electrek": {
+      "feeds": [
+        "electrek.co/feed/"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        "2024-12-31"
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): dense 2021-2024 (319/356/228/172), fades \u2014 clipped; promoted (TSLA-rich)"
+    },
+    "insideevs": {
+      "feeds": [
+        "insideevs.com/rss/articles/all/"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): near-zero \u2014 dead end"
+    },
+    "coindesk": {
+      "feeds": [
+        "www.coindesk.com/arc/outboundfeeds/rss/"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        "2023-01-01",
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): dead pre-2023, dense after (285/321/171) \u2014 clipped; promoted"
+    },
+    "cointelegraph": {
+      "feeds": [
+        "cointelegraph.com/rss"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): dense whole window (261/352/329/285/133/45) \u2014 promoted"
+    },
+    "oilprice": {
+      "feeds": [
+        "oilprice.com/rss/main"
+      ],
+      "mode": "wayback",
+      "priority": 2,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): thin-moderate (33/30/17/22/38/40) \u2014 hold at P2"
+    },
+    "mining_com": {
+      "feeds": [
+        "www.mining.com/feed/"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): thin (8/5/6/21/33/12) \u2014 dead end"
+    },
+    "freightwaves": {
+      "feeds": [
+        "www.freightwaves.com/news/feed"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): thin (11/4/6/26/7/0) \u2014 dead end"
+    },
+    "retaildive": {
+      "feeds": [
+        "www.retaildive.com/feeds/news/"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        "2024-12-31"
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): solid 2021-2024 (129/251/220/282) \u2014 clipped; promoted"
+    },
+    "healthcaredive": {
+      "feeds": [
+        "www.healthcaredive.com/feeds/news/"
+      ],
+      "mode": "wayback",
+      "priority": 2,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): moderate (121/63/70/127/32/40) \u2014 hold at P2"
+    },
+    "biopharmadive": {
+      "feeds": [
+        "www.biopharmadive.com/feeds/news/"
+      ],
+      "mode": "wayback",
+      "priority": 2,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): moderate (55/73/38/90/36/4) \u2014 hold at P2"
+    },
+    "statnews": {
+      "feeds": [
+        "www.statnews.com/feed/"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): dense whole window (361/364/354/325/112/45) \u2014 promoted"
+    },
+    "defensenews": {
+      "feeds": [
+        "www.defensenews.com/arc/outboundfeeds/rss/"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): ZERO captures \u2014 dead end"
+    },
+    "prnewswire_financial": {
+      "feeds": [
+        "www.prnewswire.com/rss/financial-services-latest-news/financial-services-latest-news-list.rss"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): ZERO captures \u2014 dead end"
+    },
+    "globenewswire_public": {
+      "feeds": [
+        "www.globenewswire.com/RssFeed/orgclass/1/feedTitle/GlobeNewswire%20-%20News%20about%20Public%20Companies"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): near-zero \u2014 dead end"
+    },
+    "financialpost": {
+      "feeds": [
+        "financialpost.com/feed/"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): thin (31/22/15/12/17/6) \u2014 dead end"
+    },
+    "globeandmail_business": {
+      "feeds": [
+        "www.theglobeandmail.com/arc/outboundfeeds/rss/category/business/"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): near-zero \u2014 dead end"
+    },
+    "nikkei_asia": {
+      "feeds": [
+        "asia.nikkei.com/rss/feed/nar"
+      ],
+      "mode": "wayback",
+      "priority": 1,
+      "active_range": [
+        null,
+        "2021-12-31"
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): dense 2021 only (254) \u2014 clipped; promoted"
+    },
+    "economictimes_markets": {
+      "feeds": [
+        "economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms"
+      ],
+      "mode": "wayback",
+      "priority": 3,
+      "active_range": [
+        null,
+        null
+      ],
+      "notes": "CDX-probed 2026-07-07 (round 2): thin everywhere \u2014 dead end"
+    }
+  }
+}

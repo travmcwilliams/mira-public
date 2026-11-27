@@ -1,0 +1,55 @@
+# Feature-catalog pack for mira's energy-infra / data-center / battery vertical.
+#
+# This is DATA, not code (Primitive 1): it tells OMLi's generic Sensor
+# (omli/features/) WHICH features to extract from a document of a given doc_type,
+# at which tier/method, how to normalize, and (Tier 4-5) the prompt + min-confidence
+# the post-gate enforces. Adding a vertical = a new pack like this, never a code fork.
+# mira owns it because it's mira's vertical; OMLi consumes it via a path
+# (core.feature_bridge.sense_source(catalog_path=...)). Promote to the OMLi hub's
+# packs/ if it should be shared across projects.
+#
+# tier 0-3 -> deterministic | regex   (confidence 1.0, no model)
+# tier 4-5 -> ner | llm | embedding   (carry a model confidence; gated by min_confidence)
+#
+# HONEST NOTE: production news tone for this vertical does NOT come from this pack. It
+# comes from the trader's FNSPID -> FinBERT pipeline (use ProsusAI/finbert; finbert-tone
+# is broken on transformers 5), which mira consumes as the `news_tone` column of the wide
+# feature CSV. The `news_tone` feature below demonstrates the *Sensor* path for a scraped
+# document and is wired to the same FinBERT model via core.feature_adapters — it is a
+# parallel, gated extraction, not the source of truth.
+
+metadata:
+  pack_id: feature_catalog_datacenter_battery
+  pack_version: "0.1.0"
+  status: draft
+  authored_by: aimli@local
+
+doc_types:
+  # A scraped report / filing / press release about a themed company (the metadata
+  # fields ticker/sector/theme are supplied by mira's acquire layer alongside the text).
+  datacenter_battery_report:
+    license_default: public
+    features:
+      # --- Tier 0: deterministic (from document metadata) ---
+      - { key: ticker, tier: 0, method: deterministic, value_type: categorical, source_field: ticker }
+      - { key: sector, tier: 0, method: deterministic, value_type: categorical, source_field: sector }
+      - { key: theme,  tier: 0, method: deterministic, value_type: categorical, source_field: theme }
+
+      # --- Tier 1-3: regex over the document text ---
+      - { key: report_date, tier: 1, method: regex, value_type: text, normalizer: iso_date,
+          pattern: "(\\d{4}-\\d{2}-\\d{2})" }
+      - { key: capacity_mwh, tier: 3, method: regex, value_type: numeric, normalizer: float,
+          pattern: "([\\d.,]+)\\s*MWh" }
+      - { key: power_mw, tier: 3, method: regex, value_type: numeric, normalizer: float,
+          pattern: "([\\d.,]+)\\s*MW(?![h])" }
+      - { key: capex_usd, tier: 3, method: regex, value_type: numeric, normalizer: usd,
+          pattern: "(\\$[\\d.,]+\\s*(?:billion|million|trillion|[BMT])?)" }
+      - { key: pue, tier: 3, method: regex, value_type: numeric, normalizer: float,
+          pattern: "PUE[^\\d]{0,8}([\\d.]+)" }
+
+      # --- Tier 4-5: model-derived (EXPLORE; run only when an adapter is wired) ---
+      - { key: news_tone, tier: 4, method: llm, value_type: categorical, min_confidence: 0.65,
+          prompt: "Classify the document's overall tone toward the company: bullish | neutral | bearish." }
+      - { key: claim_summary, tier: 5, method: llm, value_type: text, min_confidence: 0.70,
+          prompt: "Summarize the document's single most material claim (capacity, investment, or demand) in one sentence." }
+      - { key: doc_embedding, tier: 5, method: embedding, value_type: json, min_confidence: 1.0 }
