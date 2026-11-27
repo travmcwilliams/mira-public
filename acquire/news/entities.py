@@ -3,7 +3,7 @@
 Deliberately conservative: word-boundary matching over a curated alias map, so
 "Apple unveils..." -> AAPL but "apple pie" won't (needs the company alias, and
 common-word tickers are guarded). Load a bigger map from CSV (``ticker,name``) —
-e.g. quantli's ``symbols`` table exported — via ``load_ticker_map``.
+e.g. downstream tools's ``symbols`` table exported — via ``load_ticker_map``.
 
 For a market-level series you don't need this at all; it's only for the optional
 per-ticker breakdown.

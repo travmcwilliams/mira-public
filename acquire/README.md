@@ -19,7 +19,7 @@ This is a recreatable, domain-neutral scaffold for any system that:
 
 The architecture is identical across domains; **only four things change** when you repoint it (see §13 below and the original spec).
 
-> Reference spec abstracted from a working multi-agent aggregation platform (CountyIQ / Tax Lien Intelligence). Use this as the drop-in blueprint.
+> Reference spec abstracted from a working multi-agent aggregation platform . Use this as the drop-in blueprint.
 
 ## Quick Start (Local Demo on Windows)
 
@@ -119,7 +119,6 @@ acquire/
 │   └── app.duckdb
 ├── .env.template
 ├── ENVIRONMENT.md
-├── SESSION_START.md
 ├── requirements.txt
 ├── requirements_vm.txt
 └── README.md
@@ -183,7 +182,6 @@ High-level:
 
 ## Operational Protocol (spec §12)
 
-See [SESSION_START.md](SESSION_START.md) and [ENVIRONMENT.md](ENVIRONMENT.md).
 
 Key commands on the Linux VM (after setting aliases):
 - `app`
@@ -205,7 +203,6 @@ Key commands on the Linux VM (after setting aliases):
 - All other agents as clear stubs with TODOs and conventions.
 - Demo that runs end-to-end and proves the "first real dataset" milestone.
 - **Local GUI** (`gui/app.py`) for managing sources, triggering scrapes, exploring data, and viewing logs — all 100% local.
-- Full requirements split, .env.template, ENVIRONMENT, SESSION_START, this README.
 
 ## Next Steps (recommended)
 

@@ -4,10 +4,10 @@ discovery/providers.py
 Pluggable web-search backend for source discovery.
 
 - SerperProvider  — google.serper.dev (needs SERPER_API_KEY). Ported from the
-  CountyIQ scripts (scripts/discover_state_urls.py, county_url_finder.py) which
+  an earlier system scripts (scripts/discover_state_urls.py, county_url_finder.py) which
   found Serper to be the reliable backend.
 - DuckDuckGoProvider — keyless scrape of html.duckduckgo.com/html/. No API key,
-  fully self-contained, but can be rate-limited/blocked (CountyIQ's documented
+  fully self-contained, but can be rate-limited/blocked (a documented
   caveat for keyless search).
 
 `get_provider()` picks Serper when a key is present, else falls back to DDG, so
@@ -187,7 +187,7 @@ class MojeekProvider(SearchProvider):
 class KeylessProvider(SearchProvider):
     """Tries several keyless engines in order, returning the first with results.
 
-    Different engines block different environments (CountyIQ's documented caveat),
+    Different engines block different environments (a documented caveat),
     so we fail over rather than depend on any single keyless source.
     """
 

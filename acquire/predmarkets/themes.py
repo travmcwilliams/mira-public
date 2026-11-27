@@ -1,4 +1,4 @@
-"""Theme mapping + daily exports: DuckDB probability series -> quantli-ready CSVs.
+"""Theme mapping + daily exports: DuckDB probability series -> downstream tools-ready CSVs.
 
 Maps every backfilled market to a macro theme via themes.json (data, not code;
 first match wins, unmatched -> 'unmapped' for review) and writes two exports:
@@ -8,7 +8,7 @@ first match wins, unmatched -> 'unmapped' for review) and writes two exports:
       once per market in pm_markets.csv (join on market_id), not per row.
   pm_theme_daily.csv  — per theme per day: n_markets, repricing intensity
       (volume-weighted mean |chg|), max |chg|, weighted mean prob, total weight.
-      The quantli join consumer (ctx_pm_* metrics; leak-safe at T+1 downstream).
+      The downstream tools join consumer (ctx_pm_* metrics; leak-safe at T+1 downstream).
 
 Probabilities of DIFFERENT questions are not directly comparable, so the theme
 aggregate leans on CHANGE-based features (repricing intensity), not prob levels;

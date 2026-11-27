@@ -3,7 +3,7 @@ discovery/scoring.py
 
 Rank and classify candidate URLs returned by a search provider.
 
-Generalized from the CountyIQ url-discovery scorers
+Generalized from the an earlier system url-discovery scorers
 (scripts/county_url_finder.py::score_and_rank_urls and
 scripts/discover_state_urls.py::_score_url): instead of being hard-wired to
 "county treasurer / tax lien", scoring is driven by the user's *topic* and the

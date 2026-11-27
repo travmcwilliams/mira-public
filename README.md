@@ -48,8 +48,7 @@ backend scored each run (`"backend": "sklearn" | "pycaret"`).
 
 | File | What it is |
 |------|------------|
-| `data/sample/boston_sample.csv` | 200-row housing regression sample (used by `mira demo`) |
-| `data/sample/pizza_sales.csv` | Public pizza-shop sales dataset (orders × items) |
+| `data/sample/boston_sample.csv` | 200-row jittered Boston-housing regression sample, with the deprecated race-derived `B` column removed (used by `mira demo`) |
 | `data/sample/stock_daily_features.csv` | Daily price-derived features for a small ticker set |
 | `data/sample/restaurant_*_synthetic.csv` | **Synthetic** labor and daily-ops data (invented names, seeded RNG — `scripts/make_synthetic_restaurant.py`) for the restaurant dashboards |
 

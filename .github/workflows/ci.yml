@@ -36,14 +36,5 @@ jobs:
           python -c "import tomllib,re;heavy={'ydata-profiling','autoviz','pycaret','shap','xgboost','lightgbm','catboost','featuretools','feature-engine','category-encoders','statsmodels','kaleido'};deps=tomllib.load(open('pyproject.toml','rb'))['project']['dependencies'];keep=[d for d in deps if re.split(r'[<>=!~ ]',d)[0].strip().lower() not in heavy];open('/tmp/reqs.txt','w').write(chr(10).join(keep))"
           pip install -r /tmp/reqs.txt
           pip install pytest==8.3.* ruff==0.6.*
-      # 5 pipeline integration tests require ydata-profiling (the heavy AutoML profiler
-      # excluded above — it's what conflicts with matplotlib==3.9.*). Deselect them here;
-      # they run in a full-stack environment. The remaining tests are the CI gate.
       - name: Tests
-        run: >
-          python -m pytest -v
-          --deselect tests/test_full_pipeline.py::test_pipeline_with_saved_clean_settings
-          --deselect tests/test_pipeline_stages.py::test_restaurant_daily_pipeline_through_data_prep
-          --deselect tests/test_pipeline_stages.py::test_daily_ops_pipeline_through_feature_select
-          --deselect tests/test_pipeline_stages.py::test_feature_eng_drops_id_columns
-          --deselect tests/test_feature_bridge.py::test_train_from_feature_vectors_runs_pipeline
+        run: python -m pytest -v

@@ -28,7 +28,6 @@ python scripts/run_demo_ingest.py
 ```
 
 See `README.md` for the full quick start and `ENVIRONMENT.md` for environment
-details. `SESSION_START.md` documents the VM operational protocol.
 
 ## Development workflow
 

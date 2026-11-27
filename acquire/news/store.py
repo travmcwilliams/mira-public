@@ -15,7 +15,7 @@ Two tables in ``var/news_campaign/news_articles.duckdb`` (NOT the demo
     redoes it cheaply from the Wayback disk cache.
 
 Also home to ``atomic_write`` — every exported CSV/JSON goes through
-write-temp-then-``os.replace`` so consumers (OMLi, quantli) never read a
+write-temp-then-``os.replace`` so consumers (downstream tools) never read a
 half-written file.
 """
 
@@ -257,7 +257,7 @@ def coverage_summary(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
 
 
 # --------------------------------------------------------------------------- #
-# atomic writes (exports OMLi/quantli read must never be half-written)
+# atomic writes (exports downstream tools read must never be half-written)
 # --------------------------------------------------------------------------- #
 
 def atomic_write(path: str | Path, data: str | bytes) -> Path:

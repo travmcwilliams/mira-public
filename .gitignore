@@ -173,12 +173,11 @@ Thumbs.db
 # via `python scripts/news_campaign.py export`); consumers read them in place.
 data/news_campaign/
 
-# Sandboxed engine runs (codex --basetemp) leave this with AppContainer ACLs
+# Sandboxed pytest runs
 .pytest_tmp/
 
 # Prediction-market probe data - regenerable, multi-hundred-MB CSVs (exceed GitHub limits)
 data/predmarkets/
 
-# Operator browser sessions (cookies) + scraped-back personal profile copy
+# Local browser state
 .session/
-data/linkedin/

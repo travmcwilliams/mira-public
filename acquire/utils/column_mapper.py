@@ -2,7 +2,7 @@
 utils/column_mapper.py
 Lightweight explicit + heuristic column mapper.
 
-Generalized from CountyIQ's extractors/column_mapper.py but made domain-neutral
+Generalized from an earlier system's extractors/column_mapper.py but made domain-neutral
 and suitable for any record type.
 
 Use this when you have known per-source column aliases and want deterministic mapping

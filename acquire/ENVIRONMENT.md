@@ -35,7 +35,6 @@ Standardized environment + path conventions for the DSI platform (per spec §2).
 - Use the pinned azure-storage-blob version.
 
 ## VM Lifecycle
-See SESSION_START.md and spec §12.
 
 ## Git
 - Clone with PAT (never password).

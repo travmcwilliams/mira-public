@@ -8,7 +8,7 @@ Extract tables from PDFs / scanned docs using the exact fallback chain from the 
 
 NEVER silently drop a document.
 
-This implementation generalizes the production logic from the reference CountyIQ system
+This implementation generalizes the production logic from an earlier aggregation system
 while staying fully domain-neutral and following DSI agent conventions:
 - Prints summary of what was extracted.
 - Returns list of raw row dicts (caller can feed to schema_mapper).

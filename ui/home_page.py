@@ -266,8 +266,8 @@ def _render_load_data(project: Project) -> None:
         if st.button("Boston housing", use_container_width=True):
             _load_sample(project, "data/sample/boston_sample.csv")
             st.rerun()
-        if st.button("Pizza sales", use_container_width=True):
-            _load_sample(project, "data/sample/pizza_sales.csv")
+        if st.button("Restaurant daily (synthetic)", use_container_width=True):
+            _load_sample(project, "data/sample/restaurant_daily_synthetic.csv")
             st.rerun()
         if st.button("Stock (10 tickers)", use_container_width=True):
             _load_sample(project, "data/sample/stock_daily_features.csv")

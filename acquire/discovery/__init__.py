@@ -2,7 +2,7 @@
 
 Pluggable search (Serper when SERPER_API_KEY set, keyless DuckDuckGo fallback),
 URL scoring/classification and field/table probing ported & generalized from the
-CountyIQ url-discovery scripts.
+an earlier system url-discovery scripts.
 """
 
 from .engine import build_queries, discover

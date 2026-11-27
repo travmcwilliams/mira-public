@@ -6,7 +6,7 @@ direct data-file links, HTML tables, and which of the user's requested fields
 appear. This is what fills in the checkbox row ("3 tables, 2/3 fields") and what
 turns a chosen candidate into a DataFrame.
 
-validate_url() and the link-drilldown are generalized from CountyIQ
+validate_url() and the link-drilldown are generalized from an earlier system
 (scripts/county_url_finder.py::validate_url / find_tax_lien_data_url).
 """
 
@@ -75,7 +75,7 @@ def _scan_page(page_html: str, base_url: str):
 
 
 def validate_url(url: str) -> str:
-    """'ok' | 'redirect:{u}' | 'failed' | 'failed:{code/err}'  (CountyIQ pattern)."""
+    """'ok' | 'redirect:{u}' | 'failed' | 'failed:{code/err}'."""
     try:
         r = requests.get(url, timeout=12, allow_redirects=True,
                          headers={"User-Agent": _UA}, verify=False)

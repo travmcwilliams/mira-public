@@ -37,7 +37,7 @@ def _live_spec(**overrides):
         "mode": "live",
         "policy": {
             "legitimacy": "public",
-            "user_agent": "OMLi-Modern-Happenings/1.0 (+https://aimli.ai/bot)",
+            "user_agent": "example-research-bot/1.0 (+https://example.com/bot)",
             "max_pages_per_run": 50,
             "min_interval_seconds": 2,
             "tos_verified_at": "2026-07-23",

@@ -2,7 +2,7 @@
 utils/run_logger.py
 Robust run metadata and event logging for the DSI platform.
 
-Generalized from production patterns in the reference CountyIQ system.
+Generalized from production patterns in an earlier aggregation system.
 
 Features:
 - Per-source run tracking with events.

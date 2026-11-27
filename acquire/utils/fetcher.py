@@ -2,11 +2,12 @@
 utils/fetcher.py
 Multi-strategy web fetcher / downloader for the DSI platform.
 
-Generalized from the RPA bypass system in the reference CountyIQ implementation.
+Respect each site's terms of service and robots.txt; this module does not mask automation.
 
 Purpose (per spec §6.3):
-- Many sources are behind bot detection (Cloudflare 403, etc.).
-- Try cheap/fast strategies first (stealth requests), then progressively heavier (Playwright).
+- Some sources only render their content with JavaScript.
+- Try a plain HTTP request first, then fall back to a real browser (Playwright) to render.
+- A page that answers with a block/challenge is treated as unavailable, never worked around.
 - Log attempts via RunLogger when source_id is known.
 - Graceful degradation: works even if playwright not installed.
 
@@ -15,9 +16,9 @@ Core functions:
 - download_file(url, dest_path: Path, source_id="") -> bool
 
 Strategies (in order):
-1. requests_stealth (realistic headers + jitter)
-2. playwright_headless (Chromium with anti-webdriver scripts)
-3. playwright_headless_firefox (different browser fingerprint)
+1. requests_stealth (plain request with browser-like headers + polite jitter)
+2. playwright_headless (headless Chromium render)
+3. playwright_headless_firefox (headless Firefox render)
 
 Usage in agents:
     from utils.fetcher import download_file, fetch_content
@@ -141,13 +142,6 @@ def _try_playwright_headless(url: str) -> Optional[str]:
                 extra_http_headers={"Accept-Language": "en-US,en;q=0.9"},
             )
             page = context.new_page()
-            # Stealth script
-            page.add_init_script("""
-                Object.defineProperty(navigator, 'webdriver', { get: () => undefined });
-                Object.defineProperty(navigator, 'plugins', { get: () => [1, 2, 3] });
-                Object.defineProperty(navigator, 'languages', { get: () => ['en-US', 'en'] });
-                window.chrome = { runtime: {} };
-            """)
             page.goto(url, wait_until="networkidle", timeout=45000)
             content = page.content()
             browser.close()
@@ -159,7 +153,7 @@ def _try_playwright_headless(url: str) -> Optional[str]:
 
 
 def _try_playwright_firefox(url: str) -> Optional[str]:
-    """Firefox engine for different fingerprint."""
+    """Firefox engine render."""
     if not PLAYWRIGHT_AVAILABLE or not url or not url.startswith("http"):
         return None
     try:

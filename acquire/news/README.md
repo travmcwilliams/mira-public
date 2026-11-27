@@ -2,7 +2,7 @@
 
 Long-run, resumable Wayback Machine scrape of financial-news RSS feeds into an
 article-level DuckDB corpus, with FinBERT tone scoring, ticker attribution, and
-daily-series exports consumed by mira studies, OMLi, and quantli.
+daily-series exports consumed by mira studies and downstream tools.
 
 ```
 outlets.json ──plan──> chunks (outlet × month, checkpointed in DuckDB)
@@ -15,7 +15,7 @@ outlets.json ──plan──> chunks (outlet × month, checkpointed in DuckDB)
 Everything is driven by one CLI (`scripts/news_campaign.py`, engine in
 `acquire/news/campaign.py`). Every invocation — any verb, success or failure —
 ends by atomically rewriting `var/news_campaign/manifest.json` and printing its
-path as the final stdout line (the machine-readable contract OMLi reads).
+path as the final stdout line (a machine-readable contract for orchestrators).
 
 ## Quick reference
 
@@ -34,8 +34,7 @@ $py = "python"   # a Python 3.10-3.12 with mira installed
 `run` = plan-if-needed → scrape (60% of budget) → score → export. Sessions are
 bounded and resumable: kill it any time; the chunk checkpoint means the next
 session continues exactly where this one stopped. The normal driver is either a
-direct `run` or OMLi's conversation launcher (`OMLi/run_news_corpus_conversation.py`,
-pack `OMLi/packs/conversation_news_corpus.yaml`), which wraps sessions in
+direct `run` or an external orchestrator (optional), which wraps sessions in
 verification rounds against a frozen known-good series.
 
 ## The outlet registry (`outlets.json`) — data, not code
@@ -102,7 +101,7 @@ are never stamped as real scores.
 - `data/news_campaign/news_market_daily.csv` — date, news_tone, confidence,
   n_articles, news_volume (confidence·volume-weighted daily aggregate).
 - `data/news_campaign/news_by_ticker_daily.csv` — same per (date, ticker);
-  quantli's FileNewsAdapter input.
+  a downstream file-adapter input.
 - `data/news_campaign/coverage.json` — spans, gaps, per-outlet/per-ticker counts.
 - All exports go through `store.atomic_write` — consumers never see half a file.
 

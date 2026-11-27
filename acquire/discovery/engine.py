@@ -2,7 +2,7 @@
 discovery/engine.py
 
 Top-level discovery: topic + desired fields -> ranked, probed candidates ready
-to show as checkboxes. Mirrors the CountyIQ discover->score->validate flow,
+to show as checkboxes. Mirrors the an earlier system discover->score->validate flow,
 generalized to an arbitrary topic.
 """
 
